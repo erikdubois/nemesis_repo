@@ -11,6 +11,7 @@ set -euo pipefail
 #   - Wipe this repo's git history and replace it with a single
 #     commit containing the current working tree.
 #   - Force-push the new history to origin/main.
+#   - Delete every tag, locally and on origin.
 #   - GC the local .git to reclaim disk space.
 #
 #   Why: these repos accumulate large binary churn (package files,
@@ -121,6 +122,7 @@ confirm_destruction() {
     log_warn "This will PERMANENTLY DESTROY the history of this repo:
   - Local main will be replaced with a single orphan commit
   - origin/main will be FORCE-PUSHED (remote history erased)
+  - every tag will be deleted, locally and on origin
   - .git will be GC'd
 
 There is no undo. Make sure no one else is pushing to this repo."
@@ -148,6 +150,23 @@ force_push() {
     git push -f origin main
 }
 
+# A leftover tag keeps the whole old history reachable, so gc frees nothing
+# and the remote still serves it (kiro_repo, 2026-12-11: 1.4G kept by one tag).
+delete_tags() {
+    log_section "Deleting tags locally and on origin"
+
+    local local_tags remote_tags
+    mapfile -t local_tags < <(git tag -l)
+    if (( ${#local_tags[@]} > 0 )); then
+        git tag -d "${local_tags[@]}"
+    fi
+
+    mapfile -t remote_tags < <(git ls-remote --tags --refs origin | awk '{print $2}')
+    if (( ${#remote_tags[@]} > 0 )); then
+        git push origin "${remote_tags[@]/#/:}"
+    fi
+}
+
 gc_local() {
     log_section "Reclaiming local disk space"
     git reflog expire --expire=now --all
@@ -169,6 +188,7 @@ main() {
     confirm_destruction
     rewrite_history
     force_push
+    delete_tags
     gc_local
 
     log_success "$(basename "$0") done"

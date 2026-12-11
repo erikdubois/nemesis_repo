@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026.12.11
+
+### cleanup.sh deletes tags too
+
+**What Changed.** `cleanup.sh` now deletes every tag, locally and on origin, before the gc. A tag left in place keeps the whole old history alive, as one did on kiro_repo (1.4G kept).
+
+**Technical Details.** New `delete_tags` step between `force_push` and `gc_local`, copied from the canonical Kiro-HQ `cleanup.sh`.
+
+**Files Modified.** `cleanup.sh`
+
 ## 2026.12.06
 
 ### kiro-hyprland, kiro-hyprland-nemesis and kiro-ohmyniri retired
