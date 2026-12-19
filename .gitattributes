@@ -1,0 +1,3 @@
+# Packages are already compressed: delta compression in git gc/push only costs time.
+*.zst -delta
+*.sig -delta
