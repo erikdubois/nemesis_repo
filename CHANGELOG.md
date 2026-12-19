@@ -10,6 +10,14 @@
 
 **Files Modified.** `up.sh`
 
+### up.sh: normal commits on weekdays, squash to one commit once per Saturday
+
+**What Changed.** A publish took about 3 minutes, 124s of it the push: the orphan snapshot commit has no parent, so git uploaded the whole 737M tree on every run. Now a weekday publish is a normal commit + push that sends only the changed packages. Once per Saturday up.sh squashes the history to one commit, force-pushes it and runs the gc, so the full upload happens once a week. GitHub holds at most a week of commits.
+
+**Technical Details.** `git_commit_and_push`: commit if the tree is dirty; then squash when `date +%u` is 6 and the root commit (`log --max-parents=0 --format=%cs`) is not dated today (so a second Saturday run commits normally); else plain `push -u` when HEAD differs from `origin/<branch>`; else "Nothing to publish". Tested in a sandbox clone with a local bare remote and a faked `date`: weekday changes add commits, a no-change run is a no-op, the first Saturday run squashes to 1, the next Saturday run commits normally.
+
+**Files Modified.** `up.sh`
+
 ### up.sh: git gc only on Saturdays, no delta compression for packages
 
 **What Changed.** The full `git gc --prune=now` after each publish now runs only on Saturdays. Replaced package files now stay in the local `.git` for at most a week. Measured afterwards: the gc takes only 2–20s. The slow part is the push (124 of 178s): an orphan commit has no parent, so git uploads all 737M again on every publish.
