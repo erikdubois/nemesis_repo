@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.26
+
+### kirotux-wallpapers now comes from this repo
+
+**What Changed.** `kirotux-wallpapers` (22 free Kiro Atelier paintings) moved here from kirotux_repo. Kiro installs without
+kirotux_repo could not resolve it as a dependency; every Kiro install has nemesis_repo.
+
+**Technical Details.** The same signed 26.11-01 package, not rebuilt, so nobody downloads it again. The seasonal
+wallpaper packages stay in kirotux_repo: all ten would push this repo over the 1 GB limit of GitHub Pages.
+
+**Files Modified.** `x86_64/`, `CHANGELOG.md`
+
 ## 2026.12.25
 
 ### kiro-hlwm-nemesis removed
