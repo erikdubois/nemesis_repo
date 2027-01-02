@@ -167,8 +167,18 @@ git_commit_and_push() {
 #####################################################################
 # Main
 #####################################################################
+# Builds run side by side and put packages in x86_64/ under a shared lock (kiro-chroot-build.sh). Publishing takes it
+# alone: no half copied package gets signed, and two sessions publish one after the other.
+lock_repo() {
+    local state="${HOME}/.cache/kiro-build"
+    mkdir -p "${state}"
+    exec {REPO_LOCK}>"${state}/repo-$(basename "${SCRIPT_DIR}").lock"
+    flock -n "${REPO_LOCK}" || { log_info "Waiting: packages are being copied in, or another publish is running"; flock "${REPO_LOCK}"; }
+}
+
 main() {
     ensure_git_remote_configured
+    lock_repo
     clean_pycache
 
     if [[ -f "${SCRIPT_DIR}/chaotic.sh" ]]; then
@@ -196,6 +206,8 @@ main() {
     fi
 
     git_commit_and_push
+    touch "${HOME}/.cache/kiro-build/published"
+    flock -u "${REPO_LOCK}"
 
     log_success "$(basename "$0") done"
 }
