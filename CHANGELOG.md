@@ -2,6 +2,14 @@
 
 ## 2027.01.02
 
+### Publishing takes a lock
+
+**What Changed.** Packages are now built side by side, so `up.sh` waits until no package is being copied in and no other publish is running.
+
+**Technical Details.** `lock_repo()` takes `~/.cache/kiro-build/repo-<name>.lock` alone; the builds take the same lock shared while they copy.
+
+**Files Modified.** `up.sh`
+
 ### chaotic.sh uses the official geo-mirror of Chaotic-AUR
 
 **What Changed.** `chaotic.sh` gets `chaotic-keyring` and `chaotic-mirrorlist` through `geo-mirror.chaotic.cx`, the address Chaotic-AUR asks everyone to use, instead of one fixed server. Reported by Technetium1 on GitHub.
