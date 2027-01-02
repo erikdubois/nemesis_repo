@@ -1,0 +1,289 @@
+<!doctype html>
+<!-- Made by build.py in small-websites from sites/nemesis_repo.html: edit that, not this file. -->
+<html lang="en" class="scroll-smooth scroll-pt-20">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nemesis_repo: ready-made packages for Arch Linux</title>
+    <meta name="description" content="The Kiro apps, themes and icons as ready-made packages, for every Arch Linux. One command adds the repo. By Erik Dubois." />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/png" href="assets/branding/favicon-192.png" />
+    <link rel="apple-touch-icon" href="assets/branding/favicon-192.png" />
+    <!-- Open Graph / Twitter Card -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://erikdubois.github.io/nemesis_repo/" />
+    <meta property="og:title"       content="nemesis_repo: ready-made packages for Arch Linux" />
+    <meta property="og:description" content="The Kiro apps, themes and icons as ready-made packages, for every Arch Linux. One command adds the repo. By Erik Dubois." />
+    <meta property="og:image"       content="https://erikdubois.github.io/nemesis_repo/assets/branding/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card"        content="summary_large_image" />
+    <link rel="canonical" href="https://erikdubois.github.io/nemesis_repo/" />
+    <link rel="stylesheet" href="dist/tailwind.css" />
+    <!-- Before the first paint: colours, dark or light, and accessibility choices of this visitor. The rest is in assets/js/site.js -->
+    <script>
+      const DEFAULT_ACCENT = 'gold';
+
+      const PALETTES = {
+        sky:     { ink: '#075985', 200: '186 230 253', 300: '125 211 252', 400: '56 189 248',  500: '14 165 233' },
+        gold:    { ink: '#92400e', 200: '253 230 138', 300: '252 211 77',  400: '251 191 36',  500: '245 158 11' },
+        emerald: { ink: '#065f46', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153',  500: '16 185 129' },
+        violet:  { ink: '#5b21b6', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246' },
+        rose:    { ink: '#9f1239', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94'  },
+        orange:  { ink: '#9a3412', 200: '254 215 170', 300: '253 186 116', 400: '251 146 60',  500: '249 115 22' },
+        lime:    { ink: '#3f6212', 200: '217 249 157', 300: '190 242 100', 400: '163 230 53',  500: '132 204 22' },
+        cyan:    { ink: '#155e75', 200: '165 243 252', 300: '103 232 249', 400: '34 211 238',  500: '6 182 212'  },
+        pink:    { ink: '#9d174d', 200: '251 207 232', 300: '249 168 212', 400: '244 114 182', 500: '236 72 153' },
+        silver:  { ink: '#334155', 200: '241 245 249', 300: '226 232 240', 400: '203 213 225', 500: '148 163 184' },
+        dawn:    { ink: '#3f4a66', 200: '211 218 235', 300: '178 188 214', 400: '143 156 191', 500: '86 98 130'   }, // the colour of the Arc-Dawn theme
+        mauve:   { ink: '#574466', 200: '226 215 234', 300: '203 186 215', 400: '178 156 194', 500: '115 95 130'  },
+      };
+
+      const DEEP = ['dawn', 'mauve']; // dark colours: white text on a filled button, see css/style.css
+
+      function applyAccent(name) {
+        const p = PALETTES[name];
+        if (!p) return;
+        for (const [k, v] of Object.entries(p)) {
+          document.documentElement.style.setProperty(`--accent-${k}`, v); // --accent-ink = accent as text in the light look
+        }
+        document.documentElement.classList.toggle('accent-deep', DEEP.includes(name));
+        try { localStorage.setItem('kiro-accent', name); } catch (e) { /* private mode */ }
+        document.querySelectorAll('[data-accent]').forEach(btn => {
+          btn.setAttribute('aria-pressed', btn.dataset.accent === name ? 'true' : 'false');
+        });
+      }
+      (function () {
+        const root = document.documentElement;
+        const read = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        const saved = read('kiro-accent');
+        applyAccent(PALETTES[saved] ? saved : DEFAULT_ACCENT);
+        // Dark is the first look, as on kiroproject.be; light only when the visitor chose the sun.
+        if (read('kiro-theme') === 'light') root.classList.add('light');
+        if (read('kiro-a11y-large') === '1') root.classList.add('a11y-large');
+        if (read('kiro-a11y-contrast') === '1') root.classList.add('a11y-contrast');
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+    <a href="#main-content"
+       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950">
+      Skip to content
+    </a>
+    <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
+        <div class="flex items-center gap-8">
+          <a href="index.html" class="inline-flex shrink-0 items-center gap-2 text-xl font-semibold tracking-tight text-white" aria-label="nemesis_repo home">
+            <img src="assets/branding/logo-96.webp" alt="" class="h-8 w-8 object-contain" width="32" height="32" />
+            <span class="hidden sm:inline lg:hidden xl:inline">nemesis_repo</span>
+          </a>
+          <nav aria-label="Main menu" class="hidden gap-6 whitespace-nowrap text-base text-slate-300 lg:flex">
+            <a href="#add" class="hover:text-white">Add the repo</a>
+            <a href="#packages" class="hover:text-white">What is inside</a>
+            <a href="#video" class="hover:text-white">Video</a>
+            <a href="https://kiroproject.be" class="hover:text-white">Kiro</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="#add" class="mr-2 hidden rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-accent-400 sm:inline-flex">Add the repo</a>
+          <button type="button" data-theme-toggle aria-pressed="false" aria-label="Light theme" title="Light or dark"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+            <svg class="kiro-sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="kiro-moon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <!-- Accent palette switcher (collapsed into a menu) -->
+          <div class="relative">
+            <button type="button" data-accent-menu aria-label="Choose accent color" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu"
+                    class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 transition hover:bg-slate-800 hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+              </svg>
+            </button>
+            <div id="accent-menu" class="absolute right-0 z-50 mt-2 hidden rounded-lg border border-slate-800 bg-slate-900 p-2 shadow-lg shadow-black/30">
+              <div class="grid w-max grid-cols-6 gap-2" role="group" aria-label="Accent color">
+                <button type="button" data-accent="gold"    aria-label="Gold accent"    style="background-color: #fbbf24" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="orange"  aria-label="Orange accent"  style="background-color: #fb923c" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="rose"    aria-label="Rose accent"    style="background-color: #fb7185" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="pink"    aria-label="Pink accent"    style="background-color: #f472b6" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="violet"  aria-label="Violet accent"  style="background-color: #a78bfa" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="mauve"   aria-label="Mauve accent"   style="background-color: #735f82" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="sky"     aria-label="Sky accent"     style="background-color: #38bdf8" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="cyan"    aria-label="Cyan accent"    style="background-color: #22d3ee" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="emerald" aria-label="Emerald accent" style="background-color: #34d399" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="lime"    aria-label="Lime accent"    style="background-color: #a3e635" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="silver"  aria-label="Silver accent"  style="background-color: #cbd5e1" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+                <button type="button" data-accent="dawn"    aria-label="Arc-Dawn accent" style="background-color: #566282" class="h-5 w-5 rounded-full ring-2 ring-transparent ring-offset-2 ring-offset-slate-900 transition hover:scale-110 aria-pressed:ring-white/60"></button>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-menu-toggle aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu"
+                  class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white lg:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-slate-800 lg:hidden">
+        <nav aria-label="Main menu, small screens" class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-3 text-base text-slate-300">
+            <a href="#add" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white font-semibold text-accent-300">Add the repo</a>
+            <a href="#add" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Add the repo</a>
+            <a href="#packages" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">What is inside</a>
+            <a href="#video" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Video</a>
+            <a href="https://kiroproject.be" class="rounded-md px-2 py-3 hover:bg-slate-800 hover:text-white">Kiro</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="mx-auto max-w-7xl px-6 pb-12 pt-14 sm:pt-20">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+          <div>
+            <h1 class="text-5xl font-bold tracking-tight text-white sm:text-6xl">Our apps and themes, on your Arch.</h1>
+            <p class="mt-6 text-xl text-slate-300">nemesis_repo holds <!--PKG-->501<!--/PKG--> ready-made packages: the Kiro apps, themes, icons and settings. You do not need Kiro for it. Every Arch Linux can use it.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="#add" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold bg-accent-500 text-slate-950 hover:bg-accent-400">Add the repo</a><a href="https://github.com/erikdubois/nemesis_repo/tree/main/x86_64" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 text-lg font-semibold border border-slate-700 text-white hover:bg-slate-800">See all packages</a></div>
+            <p class="mt-5 text-slate-300">Made by <strong class="text-white">Erik Dubois</strong>, the maker of ArcoLinux and <a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Kiro</a>.</p>
+            <p class="mt-1 text-slate-400">Free. Every package is signed. Already set up on Kiro.</p>
+          </div>
+          <img src="assets/screenshots/att-celestial.webp" alt="ArchLinux Tweak Tool with the list of Celestial themes" width="1112" height="930" fetchpriority="high" class="w-full rounded-2xl border border-slate-800 shadow-2xl shadow-black/30" />
+        </div>
+      </section>
+      <section id="add" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Add it in two steps</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">On Kiro you can skip this: the repo is there already.</p>
+        <ol class="mt-6 grid grid-cols-1 gap-8 ">
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">1</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Add the repo and trust our key</h3><div class="mt-1 text-slate-300"><p>This command first copies your <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-base text-accent-300">/etc/pacman.conf</code> to <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-base text-accent-300">/etc/pacman.conf-nemesis</code>. <a href="https://github.com/erikdubois/arcolinux-nemesis/blob/master/scripts/give-me-nemesis-repo.sh" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent-300 underline underline-offset-4 hover:text-accent-200">Read the script</a> before you run it.</p><div data-code class="mt-4 flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-3"><pre class="overflow-x-auto font-mono text-slate-200"><code>curl -sL bit.ly/nemesis-repo | sudo bash</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Copy</button></div></div></div></li>
+          <li class="flex gap-4"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent-500 text-lg font-bold text-slate-950">2</span><div class="min-w-0 flex-1"><h3 class="text-lg font-semibold text-white">Update, and install what you like</h3><div class="mt-1 text-slate-300"><p>For example ArchLinux Tweak Tool:</p><div data-code class="mt-4 flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-3"><pre class="overflow-x-auto font-mono text-slate-200"><code>sudo pacman -Syu archlinux-tweak-tool</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Copy</button></div></div></div></li>
+        </ol>
+        <details class="mt-8 rounded-lg border border-slate-800 bg-slate-900 p-4"><summary class="cursor-pointer font-semibold text-white">What the command changes</summary><p class="mt-3 text-slate-300">It adds these lines to <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-base text-accent-300">/etc/pacman.conf</code>, and installs two small packages: <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-base text-accent-300">kiro-keyring</code> trusts our signing key, <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-base text-accent-300">kiro-mirrorlist</code> knows the address of the server.</p><div data-code class="mt-4 flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900 p-3"><pre class="overflow-x-auto font-mono text-slate-200"><code>[nemesis_repo]
+Server = https://erikdubois.github.io/$repo/$arch</code></pre><button type="button" data-copy class="shrink-0 rounded-md border border-slate-700 px-3 py-1.5 text-sm font-medium text-slate-200 hover:bg-slate-800">Copy</button></div><p class="mt-4 text-slate-300">After that, you may change the Server line into <code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-base text-accent-300">Include = /etc/pacman.d/kiro-mirrorlist</code>. If the address ever changes, an update brings the new one.</p></details>
+      </section>
+      <section id="packages" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">What is inside</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Click a picture to see it large.</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><button type="button" data-zoom="assets/screenshots/att.webp" aria-label="ArchLinux Tweak Tool" class="mb-4 block w-full cursor-zoom-in overflow-hidden rounded-lg"><img src="assets/screenshots/att.webp" alt="ArchLinux Tweak Tool" width="1100" height="920" loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" /></button><h3 class="text-xl font-semibold text-white">The tweak tools</h3><p class="mt-2 text-slate-300">ArchLinux Tweak Tool for the whole system. And one each for Alacritty, Fastfetch, Fish, Ohmychadwm, games and virtual machines.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><button type="button" data-zoom="assets/screenshots/icons-candy.webp" aria-label="Twelve icons of Neo-Candy" class="mb-4 block w-full cursor-zoom-in overflow-hidden rounded-lg"><img src="assets/screenshots/icons-candy.webp" alt="Twelve icons of Neo-Candy" width="1280" height="720" loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" /></button><h3 class="text-xl font-semibold text-white">More than 200 icon sets</h3><p class="mt-2 text-slate-300">Surfn, Neo-Candy and Sardi, in many colours.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><button type="button" data-zoom="assets/screenshots/att-celestial.webp" aria-label="The Celestial themes in ArchLinux Tweak Tool" class="mb-4 block w-full cursor-zoom-in overflow-hidden rounded-lg"><img src="assets/screenshots/att-celestial.webp" alt="The Celestial themes in ArchLinux Tweak Tool" width="1112" height="930" loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" /></button><h3 class="text-xl font-semibold text-white">Arc in <!--ARC-->57<!--/ARC--> colours</h3><p class="mt-2 text-slate-300">From aqua to crimson, light and dark. And the Celestial themes, a newer family.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><button type="button" data-zoom="assets/screenshots/kiro-ohmychadwm.webp" aria-label="Ohmychadwm with the list of keys" class="mb-4 block w-full cursor-zoom-in overflow-hidden rounded-lg"><img src="assets/screenshots/kiro-ohmychadwm.webp" alt="Ohmychadwm with the list of keys" width="1600" height="900" loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" /></button><h3 class="text-xl font-semibold text-white">Ohmychadwm</h3><p class="mt-2 text-slate-300">Our own desktop, driven by the keyboard, with its own tweak tool.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><button type="button" data-zoom="assets/screenshots/archlinux-logout.webp" aria-label="The settings of ArchLinux Logout" class="mb-4 block w-full cursor-zoom-in overflow-hidden rounded-lg"><img src="assets/screenshots/archlinux-logout.webp" alt="The settings of ArchLinux Logout" width="612" height="800" loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" /></button><h3 class="text-xl font-semibold text-white">ArchLinux Logout</h3><p class="mt-2 text-slate-300">Log out, restart, shut down or lock, with one screen that you can change.</p></div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5"><button type="button" data-zoom="assets/screenshots/kiro-keybindings.webp" aria-label="Kiro Keybindings" class="mb-4 block w-full cursor-zoom-in overflow-hidden rounded-lg"><img src="assets/screenshots/kiro-keybindings.webp" alt="Kiro Keybindings" width="1920" height="960" loading="lazy" decoding="async" class="aspect-video w-full object-cover object-top" /></button><h3 class="text-xl font-semibold text-white">Kiro Keybindings</h3><p class="mt-2 text-slate-300">All the keys of your desktop in one window, with a search.</p></div>
+        </div>
+        <p class="mt-6 max-w-3xl text-slate-300">Also inside: our settings for Awesome, Bspwm, Chadwm, Dusk, Herbstluftwm, i3, Leftwm, Qtile and Xmonad, and a few extras such as Pamac and Flameshot.</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="https://github.com/erikdubois/nemesis_repo/tree/main/x86_64" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold border border-slate-700 text-white hover:bg-slate-800">See all packages</a></div>
+      </section>
+      <section id="video" class="mx-auto max-w-7xl scroll-mt-20 px-6 py-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Watch how it is done</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Erik adds the repo to an Arch Linux system, step by step.</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="https://www.youtube.com/watch?v=ocKZIzAb7GQ" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold border border-slate-700 text-white hover:bg-slate-800">Watch the video</a><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold border border-slate-700 text-white hover:bg-slate-800">YouTube channel</a></div>
+      </section>
+      <section class="mx-auto max-w-7xl scroll-mt-20 px-6 pb-20 pt-12">
+        <h2 class="text-3xl font-bold tracking-tight text-white">Want it ready made?</h2>
+        <p class="mt-3 max-w-3xl text-slate-300">Kiro is Linux with all of this set up: start it from a USB stick, look around, and install it when you like it. It is free.</p>
+        <div class="mt-8 flex flex-wrap gap-3"><a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center rounded-lg px-6 py-3 font-semibold border border-slate-700 text-white hover:bg-slate-800">Meet Kiro</a></div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-7xl px-6 py-12">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <a href="index.html" class="inline-flex items-center gap-2" aria-label="nemesis_repo home">
+              <img src="assets/branding/logo-96.webp" alt="" class="h-7 w-7 object-contain" width="28" height="28" />
+              <span class="text-lg font-semibold tracking-tight text-white">nemesis_repo</span>
+            </a>
+            <p class="mt-3 text-sm text-slate-400">Ready-made packages for Arch Linux and Kiro. By Erik Dubois.</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white">On this page</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="#add" class="hover:text-white">Add the repo</a></li>
+            <li><a href="#packages" class="hover:text-white">What is inside</a></li>
+            <li><a href="#video" class="hover:text-white">Video</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">More from us</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://kiroproject.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">Kiro</a></li>
+              <li><a href="https://kiroproject.be/kirotux.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">KiroTux</a></li>
+              <li><a href="https://kirodubes.github.io/ohmychadwm/index.html" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ohmychadwm</a></li>
+              <li><a href="https://kirodubes.github.io/archlinux-tweak-tool/" target="_blank" rel="noopener noreferrer" class="hover:text-white">ArchLinux Tweak Tool</a></li>
+              <li><a href="https://www.erikdubois.be" target="_blank" rel="noopener noreferrer" class="hover:text-white">erikdubois.be</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Follow and support</p>
+            <ul class="mt-3 space-y-2 text-sm text-slate-400">
+              <li><a href="https://github.com/erikdubois/nemesis_repo" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub</a></li>
+              <li><a href="https://www.youtube.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">YouTube</a></li>
+              <li><a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">Ko-fi</a></li>
+              <li><a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer" class="hover:text-white">Patreon</a></li>
+              <li><a href="https://github.com/sponsors/erikdubois" target="_blank" rel="noopener noreferrer" class="hover:text-white">GitHub Sponsors</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">&copy; 2026 Erik Dubois &middot; nemesis_repo</div>
+      </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button type="button" data-back-to-top aria-label="Back to top" style="display:none"
+            class="fixed bottom-4 left-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      </svg>
+    </button>
+
+    <!-- Accessibility controls (floating) -->
+    <div class="fixed bottom-4 right-4 z-50">
+      <button type="button" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-200 shadow-lg shadow-black/40 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/>
+        </svg>
+      </button>
+      <div id="a11y-menu" class="absolute bottom-14 right-0 hidden w-56 rounded-xl border border-slate-800 bg-slate-900 p-3 shadow-xl shadow-black/40">
+        <p class="px-1 pb-2 text-xs font-semibold uppercase tracking-wider text-accent-400">Accessibility</p>
+        <button type="button" data-a11y-toggle="large" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>Larger text</span><span data-a11y-state class="text-xs font-medium text-slate-400">Off</span>
+        </button>
+        <button type="button" data-a11y-toggle="contrast" aria-pressed="false"
+                class="flex w-full items-center justify-between rounded-md px-2 py-2 text-sm text-slate-200 hover:bg-slate-800">
+          <span>High contrast</span><span data-a11y-state class="text-xs font-medium text-slate-400">Off</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Picture viewer -->
+    <div id="zoom-overlay"
+         role="dialog" aria-modal="true" aria-label="Image preview"
+         class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm">
+      <!-- Close on backdrop click -->
+      <div class="absolute inset-0 cursor-zoom-out" id="zoom-backdrop"></div>
+      <!-- Image -->
+      <img id="zoom-image" src="" alt=""
+           class="relative m-auto block max-h-[90vh] max-w-[90vw] rounded-xl shadow-2xl shadow-black/50 select-none pointer-events-none" />
+      <!-- Prev -->
+      <button type="button" id="zoom-prev" aria-label="Previous image"
+              class="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <!-- Next -->
+      <button type="button" id="zoom-next" aria-label="Next image"
+              class="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-200 shadow transition hover:bg-slate-800 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+      <!-- Close -->
+      <button type="button" id="zoom-close" aria-label="Close"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-400 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <!-- Counter -->
+      <p id="zoom-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-slate-400"></p>
+    </div>
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>
